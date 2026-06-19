@@ -1,12 +1,12 @@
-# Baby AI — App Blueprint
+# Basic AI — App Blueprint
 
-A complete architectural blueprint for the Baby AI one-unit introduction-to-AI course. This document is the single reference for what the app does, how it's wired, and the contracts between pieces. For day-to-day commands and gotchas see `replit.md`.
+A complete architectural blueprint for the Basic AI one-unit introduction-to-AI course. This document is the single reference for what the app does, how it's wired, and the contracts between pieces. For day-to-day commands and gotchas see `replit.md`.
 
 ---
 
 ## 1. Product summary
 
-Baby AI is a self-paced, single-user web course covering a friendly, plain-language introduction to artificial intelligence (one unit, "Baby AI for Everyone", across 8 topics — from what AI is, through pattern recognition, neural networks and language models, to using AI well). Students read AI-rewritten lecture notes at three lengths, ask an AI tutor scoped to the section they're reading, drill on adaptive practice problems, and submit homework / unit test / final that are AI-graded and AI-detection-screened.
+Basic AI is a self-paced, single-user web course covering a friendly, plain-language introduction to artificial intelligence (one unit, "Basic AI for Everyone", across 8 topics — from what AI is, through pattern recognition, neural networks and language models, to using AI well). Students read AI-rewritten lecture notes at three lengths, ask an AI tutor scoped to the section they're reading, drill on adaptive practice problems, and submit homework / unit test / final that are AI-graded and AI-detection-screened.
 
 The product surface is three deployable artifacts in one pnpm monorepo:
 

@@ -107,7 +107,7 @@ export default function VideoTemplate({
         </nav>
 
         <div className="px-6 mt-auto">
-          <div className="text-xs text-muted-foreground uppercase font-semibold">Baby AI MVP</div>
+          <div className="text-xs text-muted-foreground uppercase font-semibold">Basic AI</div>
         </div>
       </div>
 

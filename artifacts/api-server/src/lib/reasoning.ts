@@ -451,7 +451,7 @@ async function generateSubjectMcq(
     "You are an assessment author writing ORIGINAL multiple-choice questions that test understanding of basic artificial-intelligence concepts for a plain-language intro course (no math, no coding). " +
     "Each question must present a short, concrete everyday SCENARIO and ask the student to apply their understanding — never a one-word definition or recitation. " +
     "Each has exactly four options with one unambiguously best answer. List the CORRECT option FIRST, then three plausible but wrong distractors. " +
-    "Keep the language friendly and accessible to a middle schooler or curious adult. Write fresh questions — do NOT reuse the example wording. " +
+    "Keep the language clear and accessible to an adult who is new to the subject. Write fresh questions — do NOT reuse the example wording. " +
     'Respond ONLY as JSON of the form {"items":[{"prompt":"...","options":["correct","wrong","wrong","wrong"]}]}.';
   const user =
     `Write ${topics.length} new questions, one per topic in THIS exact order: ${JSON.stringify(topics)}.\n` +

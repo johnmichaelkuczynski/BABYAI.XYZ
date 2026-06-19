@@ -1,6 +1,6 @@
 kind = "video"
 previewPath = "/diagnostics-demo/"
-title = "Baby AI Diagnostics Demo"
+title = "Basic AI Diagnostics Demo"
 version = "1.0.0"
 id = "artifacts/diagnostics-demo"
 router = "path"

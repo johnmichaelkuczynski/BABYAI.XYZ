@@ -1,16 +1,16 @@
-# 🤖 Baby AI
+# 🤖 Basic AI
 
-**A Friendly, One-Unit Intro to Artificial Intelligence That Teaches, Tutors, Drills, and Grades Itself — No Math, Coding, or Prior Science Required**
+**A complete, self-paced introduction to artificial intelligence — taught, tutored, drilled, and graded entirely by AI, with built-in academic-integrity enforcement.**
 
 ---
 
 ## 🧩 Overview
 
-**Baby AI** is a self-paced, single-user web course that delivers a friendly, plain-language introduction to artificial intelligence — taught, tutored, drilled, and graded entirely by AI, with built-in academic-integrity enforcement. No math, coding, spreadsheets, or prior science required.
+**Basic AI** is a self-paced, single-user web course that delivers a thorough, plain-language introduction to artificial intelligence — taught, tutored, drilled, and graded entirely by AI, with built-in academic-integrity enforcement.
 
 It turns one big idea — *that modern AI is a pattern-finding machine that learns from data and predicts likely answers, not a thinking, all-knowing mind* — into one product: read each lesson at the depth you want, ask a tutor scoped to the exact section you're on, drill questions whose difficulty adapts to you in real time, and submit homework, a unit test, and a final that are AI-graded with feedback and screened for AI-generated answers.
 
-The curriculum is one unit — **"Baby AI for Everyone"** — across **8 connected topics**:
+The curriculum is one unit — **"Basic AI for Everyone"** — across **8 connected topics**:
 
 1. **What AI is (and isn't)**
 2. **Rules vs. learning** (the two paradigms)
@@ -21,7 +21,7 @@ The curriculum is one unit — **"Baby AI for Everyone"** — across **8 connect
 7. **Strengths, limits, and hallucination**
 8. **Using AI well, and where it's headed**
 
-Designed for **middle schoolers, curious adults wanting brief but meaningful exposure, instructors evaluating AI-taught coursework, and researchers studying AI academic integrity**, Baby AI pairs a real curriculum with two layers of AI-authorship detection — surfacing not just *whether* the writing looks AI-generated, but whether the *act of producing it* did.
+Designed for **adults beginning a new discipline — including graduate students, researchers, and working professionals — as well as instructors evaluating AI-taught coursework and researchers studying AI academic integrity**, Basic AI pairs a real curriculum with two layers of AI-authorship detection — surfacing not just *whether* the writing looks AI-generated, but whether the *act of producing it* did.
 
 ---
 
@@ -62,7 +62,7 @@ Designed for **middle schoolers, curious adults wanting brief but meaningful exp
 
 This project is a **pnpm monorepo** with path-routed artifacts behind a shared reverse proxy:
 
-- **`artifacts/qr-course`** — the student-facing web app (React + Vite), served at `/`. This is **Baby AI**.
+- **`artifacts/qr-course`** — the student-facing web app (React + Vite), served at `/`. This is **Basic AI**.
 - **`artifacts/api-server`** — the shared Express backend (lessons, tutor streaming, practice, grading, detection, diagnostics, analytics).
 - **`lib/api-spec`** — the OpenAPI source of truth plus generated React Query hooks and Zod schemas.
 - **`lib/db`** — the database schema and client (PostgreSQL via the project's `DATABASE_URL`).
@@ -72,7 +72,7 @@ This project is a **pnpm monorepo** with path-routed artifacts behind a shared r
 
 ## 📊 Designed For
 
-- **Middle Schoolers & Curious Adults** — A complete, plain-language intro to artificial intelligence with on-demand tutoring and adaptive practice — no instructor, math, or coding required.
+- **Adults Starting a New Discipline** — A complete, plain-language introduction to artificial intelligence with on-demand tutoring and adaptive practice — built for graduate students, researchers, and professionals taking a rigorous first pass at the subject.
 - **Instructors & Curriculum Designers** — A working reference for what AI-taught, AI-graded, AI-detection-screened coursework actually looks like end-to-end.
 - **Academic-Integrity Researchers** — A live testbed for layered AI-authorship detection that combines text-based classification with behavioral keystroke evidence.
 - **Product & Engineering Teams** — A reference implementation of contract-first full-stack architecture, streaming AI UX, and self-diagnostic operator tooling in a Replit pnpm monorepo.
@@ -81,8 +81,8 @@ This project is a **pnpm monorepo** with path-routed artifacts behind a shared r
 
 ## 💡 Core Idea
 
-Baby AI reframes an AI-taught course as a *closed accountability loop*.
+Basic AI reframes an AI-taught course as a *closed accountability loop*.
 
 It doesn't just teach the material and grade the homework — it **teaches**, **tutors**, **drills**, **grades**, **detects misuse**, and **proves the whole pipeline still works** with a single click. The result is a self-paced course that students can actually trust to be fair, and that instructors can actually trust to be honest.
 
-**Baby AI — where the curriculum, the tutor, the grader, and the integrity check all live in one room.**
+**Basic AI — where the curriculum, the tutor, the grader, and the integrity check all live in one room.**

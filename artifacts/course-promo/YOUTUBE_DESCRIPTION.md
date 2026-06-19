@@ -1,22 +1,20 @@
-# YouTube Description — Baby AI
+# YouTube Description — Basic AI
 
-## Title options
+## Title
 
-- Baby AI — Understand Artificial Intelligence From Scratch
-- Baby AI | An AI-Taught Course on AI (No Math, No Coding)
-- What AI Really Is — Baby AI
+Basic AI — AI-Powered Course
 
 ## Short description (for the box, ~150 chars)
 
-A friendly, one-unit intro to artificial intelligence — taught, tutored, and graded by AI. No math or coding. For curious students and grown-ups alike.
+A self-paced, AI-powered course on artificial intelligence — taught, tutored, drilled, and graded by AI, with built-in academic-integrity screening.
 
 ## Full description
 
-AI is everywhere. Baby AI is a free, self-paced course that explains what artificial intelligence really is — in plain language, with no math, coding, or prior science required.
+Basic AI is a self-paced, AI-powered course that gives you a thorough, plain-language understanding of artificial intelligence — what it is, how it actually works, and how to use it well.
 
-An AI tutor teaches each lesson, answers your questions about the exact paragraph you're reading, drills you with practice that adapts as you go, and grades your homework with real written feedback. Every submission is even screened for AI-authorship, so the work stays honest.
+Every part of the course is run by AI. An AI tutor teaches each lesson and answers questions about the exact passage you're reading. Adaptive practice adjusts to you as you go. Homework, a unit test, and a cumulative final are graded by AI with written feedback, and every submission is screened by two independent layers of AI-authorship detection.
 
-One unit, eight topics:
+One unit, eight connected topics:
 • 1.1 What AI is (and isn't)
 • 1.2 Rules vs. learning
 • 1.3 Data and training
@@ -27,17 +25,14 @@ One unit, eight topics:
 • 1.8 Using AI well, and where it's headed
 
 What's inside:
-• Three-depth lessons — read the Short, Medium, or Long version of any topic
-• A section-scoped AI tutor that streams answers in real time
-• Adaptive practice that gets harder on a streak and easier after a miss
-• AI-graded homework, a unit test, and a final — each with written feedback
-• Two-layer AI-authorship detection on every answer you submit
+• Three-depth lessons — read the Short, Medium, or Long version of any topic, each AI-rewritten to preserve the same examples and learning objectives
+• A section-scoped AI tutor that streams answers in real time, grounded in the exact lecture you're reading
+• Adaptive practice that raises difficulty on a streak and eases it after a miss, with an explanation on every answer
+• AI-graded homework, a unit test, and a cumulative final — each returning per-question feedback and a written rationale
+• Two independent layers of AI-authorship detection on every answer you submit
+• Live analytics, per-topic mastery, and one-click operator diagnostics that self-test the entire stack
 
-Perfect for middle schoolers, curious adults wanting a quick but meaningful intro, instructors exploring AI-taught coursework, and anyone who's ever wondered how AI actually works.
-
-Start learning — no instructor, no textbook, no math.
-
-#ArtificialIntelligence #AI #LearnOnline #AIeducation #MachineLearning #TechForBeginners #FreeCourse
+#ArtificialIntelligence #AI #AIeducation #MachineLearning #LearnAI #OnlineCourse
 
 ## Chapters (adjust timestamps to the final cut)
 

@@ -64,7 +64,7 @@ export function Scene1({ setCursorPos, setIsClicking }: { setCursorPos: (pos: {x
             exit={{ opacity: 0, filter: 'blur(4px)' }}
             transition={{ duration: 0.4 }}
           >
-            <h1 className="text-4xl font-serif text-primary mb-8 tracking-tight">Baby AI</h1>
+            <h1 className="text-4xl font-serif text-primary mb-8 tracking-tight">Basic AI</h1>
             
             <div className="grid grid-cols-3 gap-6 mb-12">
               <div className="col-span-2 flex space-x-6">
@@ -108,7 +108,7 @@ export function Scene1({ setCursorPos, setIsClicking }: { setCursorPos: (pos: {x
                     transition={{ duration: 0.2 }}
                   >
                     <div className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Unit 1</div>
-                    <h4 className="font-serif text-lg mb-2">Baby AI for Everyone</h4>
+                    <h4 className="font-serif text-lg mb-2">Basic AI for Everyone</h4>
                     <p className="text-sm text-muted-foreground">8 Lectures · 2 Assignments</p>
                   </motion.div>
                   <div className="bg-white/60 border border-border p-5 rounded-xl opacity-70">
@@ -134,7 +134,7 @@ export function Scene1({ setCursorPos, setIsClicking }: { setCursorPos: (pos: {x
               <span className="text-primary font-medium">Unit 1</span>
             </div>
             
-            <h1 className="text-4xl font-serif text-primary mb-8 tracking-tight">Unit 1 — Baby AI for Everyone</h1>
+            <h1 className="text-4xl font-serif text-primary mb-8 tracking-tight">Unit 1 — Basic AI for Everyone</h1>
             
             <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden w-2/3">
               <div className="px-6 py-4 bg-muted/30 border-b border-border text-xs font-semibold text-muted-foreground uppercase tracking-wider">Lectures</div>

@@ -20,7 +20,7 @@ const router: IRouter = Router();
 
 const WEEK_TITLES: Record<number, { title: string; summary: string }> = {
   1: {
-    title: "Baby AI for Everyone",
+    title: "Basic AI for Everyone",
     summary:
       "What AI is and isn't, rules versus learning, data and training, pattern recognition, neural networks, language models, why to trust it carefully, and how to use it well — all in plain language, no technical skills required.",
   },
@@ -111,7 +111,7 @@ router.get("/course/overview", async (_req, res) => {
 
   res.json(
     GetCourseOverviewResponse.parse({
-      title: "Baby AI",
+      title: "Basic AI",
       weeks,
       totals: { assignmentsCompleted, assignmentsTotal, practiceCount },
     }),
