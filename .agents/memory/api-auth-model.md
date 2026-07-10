@@ -1,14 +1,15 @@
 ---
-name: API auth model (single-user)
-description: How the Ethics 101 API treats authentication/authorization — important before adding "protected" or "admin" endpoints.
+name: App auth model (no login)
+description: The course app has NO login system at all — important before adding "protected" or "admin" endpoints or re-adding auth.
 ---
 
-# API is single-user with no per-route server authz
+# App is single-user with NO login and no per-route server authz
 
-The api-server mounts `clerkMiddleware` (attaches auth context) but **routes do not gate on it** — no `userId` check, and submit/grade endpoints don't identify a user. The whole API is effectively callable without a session; Clerk gating lives only on the frontend (wouter `protectedComponent`).
+All authentication was deliberately ripped out on user mandate (July 2026). There is no Clerk, no sign-in/sign-up, no session anywhere — frontend routes are all public (`/` is a public landing with a "Start the course" link to `/dashboard`), and the API has never gated routes on a user.
 
-**Why:** Ethics 101 is a single-user, self-paced course. The account owner is simultaneously the student and the "administrator." There is no second party to protect against, so detection/grading are self-imposed tooling, not a trust boundary.
+**Why:** Single-user, self-paced course. The owner is simultaneously the student and the "administrator"; the user explicitly ordered all login removed ("I have a plan"). There is no second party to protect against, so detection/grading are self-imposed tooling, not a trust boundary.
 
 **How to apply:**
-- "Admin mode" is intentionally a client-side `localStorage` flag (`lib/adminMode.ts`); `skipDetection` on submit and `/api/admin/grader-lab` are not server-authz'd by design — consistent with every other endpoint.
-- Do NOT assume any endpoint is protected server-side. If a future task genuinely needs a trust boundary (multi-user, cost abuse), that requires adding per-route Clerk authz across the whole API — a deliberate, in-scope architectural change, not a one-endpoint patch.
+- "Admin mode" is intentionally a client-side `localStorage` flag (`lib/adminMode.ts`); `skipDetection` on submit and grader-lab endpoints are not server-authz'd by design — consistent with every other endpoint.
+- Do NOT assume any endpoint is protected server-side, and do NOT re-introduce auth scaffolding without an explicit user request. If a trust boundary is ever genuinely needed (multi-user, cost abuse), that is a deliberate whole-API architectural change, not a one-endpoint patch.
+- Historical gotcha if auth ever returns (Clerk + wouter): a protected-route HOC must type props as `ComponentType<any>`, not `Record<string, unknown>`-constrained, or parameterized routes fail TS2322.
