@@ -9,8 +9,8 @@ import {
   index,
 } from "drizzle-orm/pg-core";
 
-// Google-login user accounts. Login is optional — the app itself is fully
-// open; accounts exist so sign-ins can be recorded and the owner recognized.
+// Google-login user accounts. Sign-in is required to see the site; accounts
+// record sign-ins and let the owner be recognized for admin analytics.
 export const usersTable = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull(),

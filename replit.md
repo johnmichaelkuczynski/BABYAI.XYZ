@@ -70,3 +70,4 @@ It doesn't just teach the material and grade the homework — it **teaches**, **
 ## 👤 User preferences
 
 - The user prefers to **convert the existing app in place** (e.g. replacing the prior course content/branding with the new subject) rather than create a standalone clone — keep all functionality and format intact when making content/branding changes.
+- **Google sign-in is required to see the site** (July 2026 mandate — reversed the earlier "fully open" design). Unauthenticated visitors get only a sign-in wall. The owner (admin email) additionally sees an "Administrative" page with login history and login-count analytics.

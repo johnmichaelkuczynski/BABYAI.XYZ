@@ -87,7 +87,10 @@ export function setupAuth(app: Express) {
       cookie: {
         secure: isProduction || !!process.env.REPLIT_DEV_DOMAIN,
         httpOnly: true,
-        sameSite: 'lax',
+        // 'none' (requires secure) so the session survives inside embedded
+        // frames like the Replit workspace preview; 'lax' only on plain-http
+        // localhost where secure cookies are unavailable.
+        sameSite: (isProduction || !!process.env.REPLIT_DEV_DOMAIN) ? 'none' : 'lax',
         maxAge: 30 * 24 * 60 * 60 * 1000,
       },
     })
@@ -111,7 +114,7 @@ export function setupAuth(app: Express) {
     }
   });
 
-  // --- Google OAuth 2.0 (optional login: the app itself is fully open) ---
+  // --- Google OAuth 2.0 (required: the frontend gates the whole site behind sign-in) ---
   if (googleEnabled) {
     // Callback path is /api/auth/google/callback: this app's reverse proxy
     // only routes /api/* to the API server, so the callback must live under
@@ -307,6 +310,7 @@ export function setupAuth(app: Express) {
     try {
       const now = Date.now();
       const dayAgo = new Date(now - 24 * 60 * 60 * 1000);
+      const weekAgo = new Date(now - 7 * 24 * 60 * 60 * 1000);
       const monthAgo = new Date(now - 30 * 24 * 60 * 60 * 1000);
       const yearAgo = new Date(now - 365 * 24 * 60 * 60 * 1000);
 
@@ -319,6 +323,7 @@ export function setupAuth(app: Express) {
       const stats = {
         allTime: times.length,
         last24Hours: times.filter((t) => t >= dayAgo.getTime()).length,
+        lastWeek: times.filter((t) => t >= weekAgo.getTime()).length,
         lastMonth: times.filter((t) => t >= monthAgo.getTime()).length,
         lastYear: times.filter((t) => t >= yearAgo.getTime()).length,
       };
@@ -343,6 +348,8 @@ export function setupAuth(app: Express) {
       const series = {
         last24Hours: buildSeries(now - 24 * HOUR, HOUR, 24, (d) =>
           d.toLocaleTimeString("en-US", { hour: "numeric", hour12: true })),
+        lastWeek: buildSeries(now - 7 * DAY, DAY, 7, (d) =>
+          d.toLocaleDateString("en-US", { weekday: "short", day: "numeric" })),
         lastMonth: buildSeries(now - 30 * DAY, DAY, 30, (d) =>
           d.toLocaleDateString("en-US", { month: "short", day: "numeric" })),
         lastYear: buildSeries(now - 365 * DAY, 365 / 12 * DAY, 12, (d) =>
