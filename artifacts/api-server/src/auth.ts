@@ -123,7 +123,7 @@ export function setupAuth(app: Express) {
         const prodDomain = (process.env.REPLIT_DOMAINS || "")
           .split(",")[0]
           ?.trim();
-        return `https://${prodDomain || process.env.REPLIT_DEV_DOMAIN || "localhost:80"}${CALLBACK_PATH}`;
+        return `https://${prodDomain || "babyartificialintelligence.xyz"}${CALLBACK_PATH}`;
       }
       if (process.env.REPLIT_DEV_DOMAIN) {
         return `https://${process.env.REPLIT_DEV_DOMAIN}${CALLBACK_PATH}`;
@@ -140,6 +140,8 @@ export function setupAuth(app: Express) {
       [
         ...(process.env.REPLIT_DOMAINS || "").split(",").map((d) => d.trim()),
         process.env.REPLIT_DEV_DOMAIN || "",
+        "babyartificialintelligence.xyz",
+        "www.babyartificialintelligence.xyz",
         "localhost:80",
         "localhost:8080",
       ]
