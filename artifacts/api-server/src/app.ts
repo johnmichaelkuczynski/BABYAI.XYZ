@@ -5,6 +5,7 @@ import path from "node:path";
 import fs from "node:fs";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { setupAuth } from "./auth";
 
 const app: Express = express();
 
@@ -31,6 +32,11 @@ app.use(
 app.use(cors({ credentials: true, origin: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Google OAuth login (optional — the app itself stays fully open).
+// Registers /api/auth/google, /api/auth/google/callback, /api/auth/user,
+// /api/auth/me, /api/auth/logout, and /api/admin/visits.
+setupAuth(app);
 
 app.use("/api", router);
 
