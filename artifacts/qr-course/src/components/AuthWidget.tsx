@@ -31,7 +31,23 @@ export function useAuthUser() {
 }
 
 export function signInWithGoogle() {
-  window.location.href = `${basePath}/api/auth/google`;
+  const url = `${basePath}/api/auth/google`;
+  // Google refuses to render its sign-in page inside an embedded frame
+  // (e.g. the Replit workspace preview) — it returns a 403 that takes over
+  // the preview. When embedded, open the OAuth flow in a real browser tab
+  // instead so the preview is never navigated away.
+  const isEmbedded = (() => {
+    try {
+      return window.self !== window.top;
+    } catch {
+      return true;
+    }
+  })();
+  if (isEmbedded) {
+    window.open(url, "_blank", "noopener");
+  } else {
+    window.location.href = url;
+  }
 }
 
 export function AuthWidget() {
