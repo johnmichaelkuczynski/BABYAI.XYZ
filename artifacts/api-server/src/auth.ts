@@ -142,6 +142,10 @@ export function setupAuth(app: Express) {
         process.env.REPLIT_DEV_DOMAIN || "",
         "babyartificialintelligence.xyz",
         "www.babyartificialintelligence.xyz",
+        // The site is also reachable at this alternate spelling (no "g"),
+        // so its callback URI must be trusted and registered in Google too.
+        "babyartificialintellience.xyz",
+        "www.babyartificialintellience.xyz",
         "localhost:80",
         "localhost:8080",
       ]
