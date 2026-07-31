@@ -1,9 +1,25 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { LogIn, Search } from "lucide-react";
 import { useAuthUser, signInWithGoogle } from "@/components/AuthWidget";
 
 export const ADMIN_EMAIL = "johnmichaelkuczynski@gmail.com";
+
+// Routes that require Google sign-in in production: the parts of the app
+// where the student submits work and gets feedback/grades back.
+const FEEDBACK_ROUTE_PREFIXES = [
+  "/assignments",
+  "/grades",
+  "/reasoning",
+  "/practice",
+];
+
+function isFeedbackRoute(path: string): boolean {
+  return FEEDBACK_ROUTE_PREFIXES.some(
+    (p) => path === p || path.startsWith(p + "/"),
+  );
+}
 
 function SignInWall() {
   const qc = useQueryClient();
@@ -33,8 +49,8 @@ function SignInWall() {
           Sign in to continue
         </h1>
         <p className="text-muted-foreground mb-8">
-          This course requires a Google account. Sign in to access the
-          lessons, tutor, practice, and assignments.
+          Sign in with your Google account to submit work and get feedback,
+          grades, and practice results.
         </p>
         <button
           onClick={signInWithGoogle}
@@ -54,7 +70,19 @@ function SignInWall() {
 }
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
   const { data, isLoading } = useAuthUser();
+
+  // Development workspace: no login wall anywhere.
+  if (import.meta.env.DEV) {
+    return <>{children}</>;
+  }
+
+  // Production: only feedback features (assignments, grades, reasoning,
+  // practice) require sign-in. Everything else is open.
+  if (!isFeedbackRoute(location)) {
+    return <>{children}</>;
+  }
 
   if (isLoading) {
     return (

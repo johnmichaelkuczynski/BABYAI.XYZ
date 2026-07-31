@@ -1,13 +1,13 @@
 ---
-name: App auth model (required Google login, owner-only Administrative page)
-description: Auth model for the course app — passport Google OAuth from a user-supplied canonical file; whole site now gated behind sign-in; owner-only login analytics.
+name: App auth model (Google login gates feedback features in prod only)
+description: Auth model for the course app — passport Google OAuth from a user-supplied canonical file; prod-only gating of feedback routes; owner-only login analytics.
 ---
 
-# Required Google login; site is gated; owner gets Administrative analytics
+# Google login gates feedback features (prod only); owner gets Administrative analytics
 
 Clerk was fully ripped out (July 2026). The user then installed their own canonical `server/auth.ts` (passport-google-oauth20 + express-session + connect-pg-simple): `api-server/src/auth.ts` is that file, near-verbatim by explicit mandate — do NOT rewrite, regenerate, or replace it with another auth system; only app-specific values (domains, callback path, trustedHosts, cookie settings, admin analytics) may change.
 
-**Why:** The user first mandated "fully open, nothing gated," then reversed it (July 2026): now NO ONE sees the site without Google sign-in, and an owner-only "Administrative" page shows who logged in and login-count analytics. The gate is frontend-only (AuthGate wraps the router); most API routes still have no server authz — only `/api/admin/*` is server-gated on the hardcoded owner email.
+**Why:** Mandates evolved: "fully open" → "whole site gated" → (July 31, 2026) current rule: NO wall in the development workspace (`import.meta.env.DEV` bypass), and in production sign-in is required only for feedback features (assignments, grades, reasoning, practice routes) — browsing/lessons stay open. Owner-only "Administrative" page shows who logged in and login-count analytics. The gate is frontend-only (route-aware AuthGate wraps the router); most API routes still have no server authz — only `/api/admin/*` is server-gated on the hardcoded owner email.
 
 **How to apply:**
 - Callback path must be `/api/auth/google/callback` — the reverse proxy only routes `/api/*` to api-server. Redirect URIs in the user's Google Cloud Console must match per domain.
