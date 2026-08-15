@@ -30,6 +30,16 @@ export const loginVisitsTable = pgTable("login_visits", {
   visitedAt: timestamp("visited_at").defaultNow().notNull(),
 });
 
+// Anonymous unique-visitor tracking (no login needed). One row per browser,
+// keyed by a random id the frontend stores in localStorage. Powers the
+// owner-only "unique visitors" count.
+export const siteVisitorsTable = pgTable("site_visitors", {
+  visitorId: varchar("visitor_id", { length: 80 }).primaryKey(),
+  firstSeen: timestamp("first_seen", { withTimezone: true }).notNull().defaultNow(),
+  lastSeen: timestamp("last_seen", { withTimezone: true }).notNull().defaultNow(),
+  visitCount: integer("visit_count").notNull().default(1),
+});
+
 // Session storage for connect-pg-simple (express-session). Defined here so
 // the table exists via schema push in every environment — the bundled server
 // cannot use connect-pg-simple's createTableIfMissing (its table.sql is not
@@ -45,4 +55,5 @@ export const userSessionsTable = pgTable(
 );
 
 export type UserRow = typeof usersTable.$inferSelect;
+export type SiteVisitorRow = typeof siteVisitorsTable.$inferSelect;
 export type LoginVisitRow = typeof loginVisitsTable.$inferSelect;

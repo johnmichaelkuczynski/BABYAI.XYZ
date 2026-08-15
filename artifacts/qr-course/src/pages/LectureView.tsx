@@ -19,6 +19,7 @@ import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { AnswerInput } from "@/components/AnswerInput";
 import { MathKeyboard, insertAtTextareaCursor } from "@/components/MathKeyboard";
 import { StarterQuestionCard } from "@/components/StarterQuestionCard";
+import { emitLoginRequired } from "@/components/AuthGate";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MessageSquare, Sparkles, Send, X, RefreshCw, CheckCircle2, XCircle, Wand2, RotateCcw } from "lucide-react";
 
@@ -131,6 +132,16 @@ export default function LectureView() {
         `${import.meta.env.BASE_URL}api/diagnostics/expand-lectures?level=${target}&id=${lecture.id}`,
         { method: "POST" },
       );
+      if (res.status === 401) {
+        const body = (await res.json().catch(() => null)) as {
+          code?: string;
+        } | null;
+        if (body?.code === "login_required") {
+          emitLoginRequired();
+          throw new Error("Sign in with Google to keep generating.");
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { updated?: number; failed?: number };
       if (!data.updated) {

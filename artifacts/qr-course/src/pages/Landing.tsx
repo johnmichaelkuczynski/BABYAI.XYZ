@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { AuthWidget } from "@/components/AuthWidget";
+import { TopicsPanel } from "@/components/TopicsPanel";
 import {
   BarChart3,
   BookOpen,
@@ -79,7 +80,9 @@ export default function Landing() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main className="flex-1 flex">
+        <TopicsPanel className="hidden md:block pl-6 pt-8" />
+        <div className="flex-1 min-w-0">
         <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-medium mb-6">
             <BarChart3 className="w-3.5 h-3.5" />
@@ -145,6 +148,10 @@ export default function Landing() {
             ))}
           </div>
         </section>
+        <div className="md:hidden px-6 pb-16">
+          <TopicsPanel />
+        </div>
+        </div>
       </main>
 
       <footer className="border-t border-border px-6 py-6 text-center text-sm text-muted-foreground">

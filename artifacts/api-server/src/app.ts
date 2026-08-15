@@ -29,7 +29,31 @@ app.use(
   }),
 );
 
-app.use(cors({ credentials: true, origin: true }));
+// Credentialed CORS must not reflect arbitrary origins (the session cookie is
+// SameSite=None): allow only the app's own domains and Replit dev/preview.
+const ALLOWED_ORIGIN_SUFFIXES = [
+  ".replit.dev",
+  ".replit.app",
+  "babyartificialintelligence.xyz",
+  "babyartificialintellience.xyz",
+];
+app.use(
+  cors({
+    credentials: true,
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true); // same-origin / curl
+      try {
+        const host = new URL(origin).hostname;
+        const ok = ALLOWED_ORIGIN_SUFFIXES.some(
+          (s) => host === s.replace(/^\./, "") || host.endsWith(s),
+        );
+        return cb(null, ok);
+      } catch {
+        return cb(null, false);
+      }
+    },
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

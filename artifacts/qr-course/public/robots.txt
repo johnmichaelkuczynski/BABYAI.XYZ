@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /administrative
+Disallow: /admin
+
+Sitemap: https://babyartificialintelligence.xyz/sitemap.xml

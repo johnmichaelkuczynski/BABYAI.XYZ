@@ -47,6 +47,9 @@ async function buildAll() {
       "isolated-vm",
       "lightningcss",
       "pg-native",
+      // pdfkit reads bundled .afm font files relative to its package dir and
+      // its fontkit dep trips esbuild bundling — keep it external.
+      "pdfkit",
       "oracledb",
       "mongodb-client-encryption",
       "nodemailer",
