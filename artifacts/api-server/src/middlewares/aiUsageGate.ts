@@ -46,7 +46,8 @@ function isMetered(method: string, path: string): boolean {
 
 export const aiUsageGate: RequestHandler = (req, res, next) => {
   // Development: no metering, no wall.
-  if (process.env.NODE_ENV !== "production") return next();
+  // Set ENABLE_AI_GATE=true in .env to exercise the gate locally without deploying.
+  if (process.env.NODE_ENV !== "production" && !process.env.ENABLE_AI_GATE) return next();
   // Signed-in users are never metered.
   if (req.isAuthenticated?.() && req.user) return next();
   if (!req.session) return next();
