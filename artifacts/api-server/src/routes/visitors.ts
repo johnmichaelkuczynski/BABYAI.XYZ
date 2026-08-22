@@ -1,7 +1,6 @@
 import { Router, type IRouter } from "express";
 import { sql } from "drizzle-orm";
 import { db, siteVisitorsTable } from "@workspace/db";
-import { isAdmin } from "../auth";
 
 const router: IRouter = Router();
 
@@ -51,25 +50,6 @@ router.post("/visit", async (req, res) => {
     res.json({ ok: true });
   } catch (e) {
     req.log.error({ err: e }, "visitor ping failed");
-    res.status(500).json({ error: "failed" });
-  }
-});
-
-// Owner-only: unique visitor counts (all time + active within periods).
-router.get("/admin/unique-visitors", isAdmin, async (req, res) => {
-  try {
-    const [row] = await db
-      .select({
-        allTime: sql<number>`count(*)::int`,
-        last24Hours: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '1 day')::int`,
-        lastWeek: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '7 days')::int`,
-        lastMonth: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '30 days')::int`,
-        lastYear: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '365 days')::int`,
-      })
-      .from(siteVisitorsTable);
-    res.json(row);
-  } catch (e) {
-    req.log.error({ err: e }, "unique visitors failed");
     res.status(500).json({ error: "failed" });
   }
 });

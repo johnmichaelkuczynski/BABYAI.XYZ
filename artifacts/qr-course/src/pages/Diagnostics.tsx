@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
-import { emitLoginRequired } from "@/components/AuthGate";
 import { CheckCircle2, XCircle, Loader2, PlayCircle, Activity, ShieldCheck } from "lucide-react";
 
 type Step = {
@@ -109,14 +108,6 @@ export default function Diagnostics() {
         headers: { "content-type": "application/json" },
         body: "{}",
       });
-      if (r.status === 401) {
-        const body = (await r.json().catch(() => null)) as { code?: string } | null;
-        if (body?.code === "login_required") {
-          emitLoginRequired();
-          throw new Error("Sign in with Google to keep using the AI features.");
-        }
-        throw new Error(`HTTP ${r.status}`);
-      }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       setSynthResult(await r.json());
     } catch (e) {
@@ -136,14 +127,6 @@ export default function Diagnostics() {
         headers: { "content-type": "application/json" },
         body: "{}",
       });
-      if (r.status === 401) {
-        const body = (await r.json().catch(() => null)) as { code?: string } | null;
-        if (body?.code === "login_required") {
-          emitLoginRequired();
-          throw new Error("Sign in with Google to keep using the AI features.");
-        }
-        throw new Error(`HTTP ${r.status}`);
-      }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       setQcResult(await r.json());
     } catch (e) {

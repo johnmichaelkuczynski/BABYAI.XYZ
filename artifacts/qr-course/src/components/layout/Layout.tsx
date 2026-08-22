@@ -1,19 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck, Search, Users } from "lucide-react";
+import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck, Search } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAdminMode } from "@/lib/adminMode";
-import { AuthWidget, useAuthUser } from "@/components/AuthWidget";
-import { ADMIN_EMAIL } from "@/components/AuthGate";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export function Sidebar() {
   const [location] = useLocation();
   const [adminMode] = useAdminMode();
-  const { data: auth } = useAuthUser();
-  const isOwner =
-    auth?.authenticated && auth.user?.email?.toLowerCase() === ADMIN_EMAIL;
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -21,9 +16,6 @@ export function Sidebar() {
     { href: "/reasoning", label: "Assessments", icon: Scale },
     { href: "/grades", label: "Grades", icon: GraduationCap },
     { href: "/analytics", label: "Analytics", icon: BarChart3 },
-    ...(isOwner
-      ? [{ href: "/administrative", label: "Administrative", icon: Users }]
-      : []),
     ...(adminMode
       ? [{ href: "/admin", label: "Administrator", icon: ShieldCheck }]
       : []),
@@ -144,9 +136,7 @@ function TopBar() {
 
   return (
     <div className="sticky top-0 z-10 flex items-center justify-end gap-2 px-6 py-3 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mr-auto">
-        <AuthWidget />
-      </div>
+      <div className="mr-auto" />
       <button
         onClick={handleExpandLectures}
         disabled={expanding}

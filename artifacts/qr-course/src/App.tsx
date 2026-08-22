@@ -18,29 +18,10 @@ import Reasoning from "@/pages/Reasoning";
 import ReasoningRunner from "@/pages/ReasoningRunner";
 import Grades from "@/pages/Grades";
 import AdminMode from "@/pages/AdminMode";
-import Administrative from "@/pages/Administrative";
-import {
-  LoginRequiredOverlay,
-  maybeLoginRequired,
-} from "@/components/AuthGate";
-import { QueryCache, MutationCache } from "@tanstack/react-query";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-// No login wall — but when the server says the anonymous free sample of AI
-// output is used up (401 login_required), pop the sign-in prompt.
-const queryClient = new QueryClient({
-  queryCache: new QueryCache({
-    onError: (err) => {
-      maybeLoginRequired(err);
-    },
-  }),
-  mutationCache: new MutationCache({
-    onError: (err) => {
-      maybeLoginRequired(err);
-    },
-  }),
-});
+const queryClient = new QueryClient();
 
 function Router() {
   return (
@@ -55,7 +36,6 @@ function Router() {
       <Route path="/reasoning/:id" component={ReasoningRunner} />
       <Route path="/grades" component={Grades} />
       <Route path="/admin" component={AdminMode} />
-      <Route path="/administrative" component={Administrative} />
       <Route path="/diagnostics" component={Diagnostics} />
       <Route path="/weeks/:weekNumber" component={WeekView} />
       <Route path="/lectures/:lectureId" component={LectureView} />
@@ -71,7 +51,6 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <Router />
-          <LoginRequiredOverlay />
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>

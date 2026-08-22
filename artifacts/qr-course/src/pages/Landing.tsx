@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { AuthWidget } from "@/components/AuthWidget";
 import { TopicsPanel } from "@/components/TopicsPanel";
 import {
   BarChart3,
@@ -68,7 +67,6 @@ export default function Landing() {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <AuthWidget />
           <Link href="/dashboard">
             <button
               className="px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"

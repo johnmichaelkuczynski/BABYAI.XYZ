@@ -2,8 +2,8 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-// Anonymous unique-visitor ping (no login needed): a random id per browser,
-// reported once per tab session. Powers the owner-only visitor count.
+// Anonymous unique-visitor ping: a random id per browser, reported once per
+// tab session.
 try {
   const KEY = "basicai_visitor_id";
   let id = localStorage.getItem(KEY);
@@ -18,16 +18,14 @@ try {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ visitorId: id }),
-      credentials: "include",
     }).catch(() => {});
   }
 } catch {
   /* tracking must never break the app */
 }
 
-// The site is reachable at two spellings of the custom domain. Google
-// sign-in is registered for the full spelling only, so forward visitors
-// from the alternate spelling to the canonical domain (preserving path).
+// Forward the alternate domain spelling to the canonical domain while
+// preserving the current path.
 const CANONICAL_HOST = "babyartificialintelligence.xyz";
 const ALT_HOSTS = new Set([
   "babyartificialintellience.xyz",

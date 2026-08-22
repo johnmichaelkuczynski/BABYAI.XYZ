@@ -12,13 +12,9 @@ import reasoningRouter from "./reasoning";
 import adminRouter from "./admin";
 import visitorsRouter from "./visitors";
 import downloadRouter from "./download";
-import { aiUsageGate } from "../middlewares/aiUsageGate";
 
 const router: IRouter = Router();
 
-// Free-sample metering: anonymous users get ~two paragraphs of AI output,
-// then AI-generation endpoints require Google sign-in (production only).
-router.use(aiUsageGate);
 router.use(visitorsRouter);
 router.use(downloadRouter);
 

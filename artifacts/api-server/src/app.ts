@@ -5,7 +5,6 @@ import path from "node:path";
 import fs from "node:fs";
 import router from "./routes";
 import { logger } from "./lib/logger";
-import { setupAuth } from "./auth";
 
 const app: Express = express();
 
@@ -29,8 +28,7 @@ app.use(
   }),
 );
 
-// Credentialed CORS must not reflect arbitrary origins (the session cookie is
-// SameSite=None): allow only the app's own domains and Replit dev/preview.
+// Allow only the app's own domains and Replit dev/preview.
 const ALLOWED_ORIGIN_SUFFIXES = [
   ".replit.dev",
   ".replit.app",
@@ -39,7 +37,6 @@ const ALLOWED_ORIGIN_SUFFIXES = [
 ];
 app.use(
   cors({
-    credentials: true,
     origin: (origin, cb) => {
       if (!origin) return cb(null, true); // same-origin / curl
       try {
@@ -56,11 +53,6 @@ app.use(
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Google OAuth login (optional — the app itself stays fully open).
-// Registers /api/auth/google, /api/auth/google/callback, /api/auth/user,
-// /api/auth/me, /api/auth/logout, and /api/admin/visits.
-setupAuth(app);
 
 app.use("/api", router);
 
