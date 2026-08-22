@@ -77,7 +77,7 @@ export function heuristicAiScore(text: string): number {
 
 // Real GPTZero API call. Returns null if no key or on failure (caller falls back).
 export async function gptzeroAiScore(text: string): Promise<number | null> {
-  const apiKey = process.env.GPTZERO_API_KEY;
+  const apiKey = process.env.GPTZERO_API_KEY?.trim();
   if (!apiKey) return null;
   const t = text.trim();
   if (t.length < 40) return null;
@@ -92,8 +92,13 @@ export async function gptzeroAiScore(text: string): Promise<number | null> {
       body: JSON.stringify({ document: t, multilingual: false }),
     });
     if (!res.ok) {
+      const responseText = await res.text();
+      const safeResponse = responseText
+        .replaceAll(apiKey, "[redacted-key]")
+        .replaceAll(t, "[redacted-document]")
+        .slice(0, 500);
       logger.warn(
-        { statusCode: res.status },
+        { statusCode: res.status, response: safeResponse },
         "GPTZero API rejected the detection request",
       );
       return null;
