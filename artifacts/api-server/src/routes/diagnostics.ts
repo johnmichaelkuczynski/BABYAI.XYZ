@@ -98,8 +98,10 @@ router.get("/diagnostics/system", async (_req, res) => {
 
   steps.push(
     await run("Detection pipeline: heuristic + scoring", async () => {
-      const r = await detect("The quick brown fox jumps over the lazy dog.", {
-        keystrokeCount: 40,
+      // Keep this below the external-detector threshold so the dedicated
+      // GPTZero connectivity step is the only live GPTZero request.
+      const r = await detect("The quick brown fox.", {
+        keystrokeCount: 20,
         eraseCount: 2,
         bulkInsertCount: 0,
         longestBulkInsertChars: 0,
@@ -116,7 +118,7 @@ router.get("/diagnostics/system", async (_req, res) => {
       if (!process.env.GPTZERO_API_KEY)
         throw new Error("GPTZERO_API_KEY is not set");
       const score = await gptzeroAiScore(
-        "In conclusion, the multifaceted tapestry of data-driven decision-making is paramount to navigating the labyrinthine landscape of contemporary business intelligence and its many implications.",
+        "Artificial intelligence systems learn statistical patterns from examples rather than following only hand-written rules. During training, a model adjusts internal parameters so its predictions better match the examples it sees. A useful evaluation should use new cases that were not part of training, because memorizing old examples does not prove that the model can generalize. People should also check outputs carefully because a confident answer can still be wrong. This longer sample is used only to verify that the external detection service accepts a realistic document and returns a usable probability.",
       );
       if (score == null)
         throw new Error("GPTZero returned no score (key invalid or API down)");
