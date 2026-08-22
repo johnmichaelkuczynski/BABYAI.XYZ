@@ -1,4 +1,5 @@
 import { chatJson } from "./ai";
+import { logger } from "./logger";
 
 export interface TraceInput {
   keystrokeCount: number;
@@ -90,11 +91,20 @@ export async function gptzeroAiScore(text: string): Promise<number | null> {
       },
       body: JSON.stringify({ document: t, multilingual: false }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      logger.warn(
+        { statusCode: res.status },
+        "GPTZero API rejected the detection request",
+      );
+      return null;
+    }
     const data: unknown = await res.json();
     // GPTZero shape: { documents: [{ class_probabilities: { ai, human, mixed }, completely_generated_prob, ... }] }
     const doc = (data as { documents?: Array<Record<string, unknown>> })?.documents?.[0];
-    if (!doc) return null;
+    if (!doc) {
+      logger.warn("GPTZero API returned no document result");
+      return null;
+    }
     const cls = doc.class_probabilities as
       | { ai?: number; human?: number; mixed?: number }
       | undefined;
@@ -105,9 +115,13 @@ export async function gptzeroAiScore(text: string): Promise<number | null> {
       typeof cls?.ai === "number"
         ? cls.ai + (typeof cls.mixed === "number" ? cls.mixed * 0.5 : 0)
         : cg;
-    if (typeof aiProb !== "number") return null;
+    if (typeof aiProb !== "number") {
+      logger.warn("GPTZero API returned no usable AI probability");
+      return null;
+    }
     return Math.max(0, Math.min(1, aiProb));
-  } catch {
+  } catch (error) {
+    logger.warn({ err: error }, "GPTZero API request failed");
     return null;
   }
 }
