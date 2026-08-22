@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck, Search } from "lucide-react";
+import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck, Search, Users } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAdminMode } from "@/lib/adminMode";
 
@@ -17,7 +17,10 @@ export function Sidebar() {
     { href: "/grades", label: "Grades", icon: GraduationCap },
     { href: "/analytics", label: "Analytics", icon: BarChart3 },
     ...(adminMode
-      ? [{ href: "/admin", label: "Administrator", icon: ShieldCheck }]
+      ? [
+          { href: "/admin", label: "Administrator", icon: ShieldCheck },
+          { href: "/administrative", label: "Administrative", icon: Users },
+        ]
       : []),
   ];
 

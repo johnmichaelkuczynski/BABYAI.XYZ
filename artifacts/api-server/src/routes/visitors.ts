@@ -54,4 +54,24 @@ router.post("/visit", async (req, res) => {
   }
 });
 
+// Aggregate-only visitor analytics. This contains no account or login data;
+// administrator-mode controls whether the frontend exposes the page.
+router.get("/admin/unique-visitors", async (req, res) => {
+  try {
+    const [row] = await db
+      .select({
+        allTime: sql<number>`count(*)::int`,
+        last24Hours: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '1 day')::int`,
+        lastWeek: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '7 days')::int`,
+        lastMonth: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '30 days')::int`,
+        lastYear: sql<number>`count(*) filter (where ${siteVisitorsTable.lastSeen} >= now() - interval '365 days')::int`,
+      })
+      .from(siteVisitorsTable);
+    res.json(row);
+  } catch (e) {
+    req.log.error({ err: e }, "unique visitors failed");
+    res.status(500).json({ error: "failed" });
+  }
+});
+
 export default router;
