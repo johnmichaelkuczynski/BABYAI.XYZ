@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { TopicsPanel } from "@/components/TopicsPanel";
+import { CompanyLinks } from "@/components/CompanyLinks";
 import {
   BarChart3,
   BookOpen,
@@ -62,11 +63,12 @@ export default function Landing() {
           <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center text-primary-foreground">
             <Search className="w-4 h-4" />
           </div>
-          <span className="font-serif font-semibold text-lg tracking-tight">
+          <span className="whitespace-nowrap font-serif font-semibold text-lg tracking-tight">
             Basic AI
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <CompanyLinks />
           <Link href="/dashboard">
             <button
               className="px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
@@ -152,9 +154,14 @@ export default function Landing() {
         </div>
       </main>
 
-      <footer className="border-t border-border px-6 py-6 text-center text-sm text-muted-foreground">
-        Basic AI — where the curriculum, the tutor, the grader, and the
-        integrity check all live in one room.
+      <footer className="border-t border-border px-6 py-6">
+        <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 text-center text-sm text-muted-foreground sm:flex-row sm:text-left">
+          <span>
+            Basic AI — where the curriculum, the tutor, the grader, and the
+            integrity check all live in one room.
+          </span>
+          <CompanyLinks />
+        </div>
       </footer>
     </div>
   );
