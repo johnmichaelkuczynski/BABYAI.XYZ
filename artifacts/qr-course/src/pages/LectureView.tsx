@@ -19,6 +19,7 @@ import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { AnswerInput } from "@/components/AnswerInput";
 import { MathKeyboard, insertAtTextareaCursor } from "@/components/MathKeyboard";
 import { StarterQuestionCard } from "@/components/StarterQuestionCard";
+import { LectureNavigation } from "@/components/LectureNavigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MessageSquare, Sparkles, Send, X, RefreshCw, CheckCircle2, XCircle, Wand2, RotateCcw } from "lucide-react";
 
@@ -27,7 +28,14 @@ type ChatMsg = { role: "user" | "tutor"; text: string };
 export default function LectureView() {
   const params = useParams();
   const lectureId = Number(params.lectureId);
+  return <LectureContent key={lectureId} lectureId={lectureId} />;
+}
+
+function LectureContent({ lectureId }: { lectureId: number }) {
   const { data: lecture, isLoading } = useGetLecture(lectureId);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   // shared selected-text state (used by both Tutor and Practice)
   const [selectedText, setSelectedText] = useState("");
@@ -180,6 +188,7 @@ export default function LectureView() {
             </div>
           ) : lecture ? (
             <article>
+              <LectureNavigation lectureId={lectureId} position="top" />
               <header className="mb-6 mt-2">
                 <h1 className="text-3xl font-serif font-bold text-primary mb-3 leading-tight">
                   {lecture.title}
@@ -387,6 +396,7 @@ export default function LectureView() {
                   Tip: highlight any passage above to ask the tutor about it, or to generate practice problems specifically on what you selected.
                 </div>
               </div>
+              <LectureNavigation lectureId={lectureId} position="bottom" />
             </article>
           ) : (
             <div className="mt-8">Lecture not found.</div>
